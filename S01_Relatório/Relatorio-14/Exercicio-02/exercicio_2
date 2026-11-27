@@ -1,0 +1,11 @@
+% Regra 2: identifica ninjas que dominam duas naturezas de chakra distintas
+% e que pertencem à Vila da Chuva
+
+ninja_versatil(Ninja) :-
+    natureza(Ninja, X),
+    natureza(Ninja, Y),
+    X \= Y,
+    vila(Ninja, ame).
+
+% Consulta 2: devolve os ninjas com mais de uma natureza
+% ?- ninja_versatil(X).
