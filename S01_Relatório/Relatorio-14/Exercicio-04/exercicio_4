@@ -1,0 +1,12 @@
+% Regra 4 - Caso base: um mestre tem linhagem direta com quem treinou pessoalmente
+linhagem(Mestre, Discipulo) :-
+    mestre(Mestre, Discipulo).
+
+% Regra 4 - Passo recursivo: a linhagem continua pelos discípulos dos discípulos,
+% passando por um ninja intermediário
+linhagem(Mestre, Discipulo) :-
+    mestre(Mestre, Intermediario),
+    linhagem(Intermediario, Discipulo).
+
+% Consulta 4: lista todos os descendentes de treino de Tobirama
+% ?- linhagem(tobirama, X).
