@@ -1,0 +1,12 @@
+% Novos factos de mestre/2 para completar a base de conhecimento:
+mestre(jiraiya, naruto).
+mestre(orochimaru, sasuke).
+
+% Regra 1: define quem é aprendiz de elite
+% (tem um dos dois mestres e domina vento ou raio)
+aprendiz_de_elite(Ninja) :-
+    (mestre(jiraiya, Ninja) ; mestre(orochimaru, Ninja)),
+    (natureza(Ninja, vento) ; natureza(Ninja, raio)).
+
+% Consulta 1: lista os ninjas que cumprem a regra
+% ?- aprendiz_de_elite(Ninja)
