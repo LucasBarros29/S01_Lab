@@ -1,0 +1,12 @@
+% Regra 3: dois ninjas são rivais quando foram treinados pelo mesmo mestre
+% mas pertencem a clãs diferentes
+rivais(A, B) :-
+    mestre(M, A),
+    mestre(M, B),
+    A \= B,
+    cla(A, ClaA),
+    cla(B, ClaB),
+    ClaA \= ClaB.
+
+% Consulta 3: procura os rivais de Naruto
+% ?- rivais(naruto, Rival).
