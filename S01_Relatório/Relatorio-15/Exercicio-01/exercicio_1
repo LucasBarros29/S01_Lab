@@ -44,9 +44,3 @@ guerreiro_apto(Guerreiro, Planeta) :-
     ;   aliado(PlanetaBase, Planeta)      % OU mora em planeta aliado
     ),
     \+ banido(Guerreiro).                 % NÃO pode estar banido
-
-%% ===== QUERY =====
-% 3) Quais guerreiros estão aptos a lutar na terra?
-% ?- guerreiro_apto(G, terra).
-% (sem repetidos): ?- setof(G, guerreiro_apto(G, terra), Lista).
-% Resultado esperado: goku, piccolo, vegeta
