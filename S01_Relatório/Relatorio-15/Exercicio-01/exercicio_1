@@ -1,4 +1,3 @@
-
 % alianca(Planeta1, Planeta2): aliança registrada em UM sentido só
 alianca(terra, namekusei).
 alianca(sayajin, terra).
@@ -29,7 +28,25 @@ banido(majin_boo).
 %% ===== REGRAS =====
 
 % 1) A aliança vale nos dois sentidos:
+% aliado(R1, R2) é verdadeira SE existe alianca(R1,R2) OU alianca(R2,R1).
+aliado(R1, R2) :- alianca(R1, R2).   % sentido direto
+aliado(R1, R2) :- alianca(R2, R1).   % sentido inverso
+
 % 2) guerreiro_apto(Guerreiro, Planeta):
 % tem licença para o Planeta E
 % a cidade-base é desse Planeta OU de um planeta aliado E
 % NÃO está banido.
+guerreiro_apto(Guerreiro, Planeta) :-
+    licenca(Guerreiro, Planeta),          % tem licença para o planeta
+    cidade_base(Guerreiro, Local),        % descobre onde ele mora
+    cidade_reino(Local, PlanetaBase),     % descobre o planeta desse local
+    (   PlanetaBase = Planeta             % mora no próprio planeta
+    ;   aliado(PlanetaBase, Planeta)      % OU mora em planeta aliado
+    ),
+    \+ banido(Guerreiro).                 % NÃO pode estar banido
+
+%% ===== QUERY =====
+% 3) Quais guerreiros estão aptos a lutar na terra?
+% ?- guerreiro_apto(G, terra).
+% (sem repetidos): ?- setof(G, guerreiro_apto(G, terra), Lista).
+% Resultado esperado: goku, piccolo, vegeta
